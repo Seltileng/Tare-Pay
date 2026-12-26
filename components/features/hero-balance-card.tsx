@@ -48,60 +48,62 @@ export function HeroBalanceCard({
   }, [balances.totalSavings]);
 
   return (
-    <div className="relative overflow-hidden rounded-2xl mesh-gradient-navy text-white p-6 sm:p-8 shadow-card border border-white/10 card-highlight">
-      {/* Subtle background grid pattern */}
-      <div className="absolute inset-0 grid-pattern opacity-40 pointer-events-none" />
-
-      {/* Decorative ambient glowing sphere */}
-      <div className="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-emerald-500/20 blur-3xl pointer-events-none animate-pulseGlow" />
-
-      <div className="relative z-10 flex flex-col justify-between h-full space-y-6">
+    <div className="rounded-[14px] bg-card text-foreground p-5 sm:p-6 border border-border">
+      <div className="flex flex-col justify-between h-full space-y-5">
         {/* Card Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-300/90 flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <div className="w-8 h-8 rounded-full bg-accent-soft dark:bg-accent/15 text-accent-700 dark:text-accent flex items-center justify-center shrink-0">
+              <ShieldCheck className="w-4 h-4" strokeWidth={1.7} />
+            </div>
+            <span className="text-sm font-medium text-muted-foreground">
               Verified Total Balance
             </span>
             <button
               onClick={() => setShowBalance(!showBalance)}
-              className="p-1 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
+              className="w-8 h-8 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               aria-label={showBalance ? "Hide balance" : "Show balance"}
             >
-              {showBalance ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              {showBalance ? <EyeOff className="w-4 h-4" strokeWidth={1.6} /> : <Eye className="w-4 h-4" strokeWidth={1.6} />}
             </button>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-medium text-emerald-200">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            {member.tier} Tier • {member.memberNo}
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted border border-border text-xs font-medium text-foreground">
+            <span className="w-2 h-2 rounded-full bg-accent" />
+            {member.tier} Tier · {member.memberNo}
           </div>
         </div>
 
         {/* Main Balance Display */}
-        <div className="space-y-1">
-          <div className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight tabular-nums">
+        <div className="space-y-2">
+          <div className="text-3xl sm:text-4xl font-bold tracking-tight tabular-nums text-foreground leading-none">
             {showBalance ? formatNaira(displayValue) : "₦ ••••••••••"}
           </div>
-          <div className="flex flex-wrap items-center gap-4 text-xs text-slate-300 pt-1">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
             <span>
-              Share Capital: <strong className="text-white font-semibold tabular-nums">{showBalance ? formatNaira(balances.shareCapital) : "•••••"}</strong>
+              Share Capital:{" "}
+              <strong className="text-foreground font-semibold tabular-nums">
+                {showBalance ? formatNaira(balances.shareCapital) : "•••••"}
+              </strong>
             </span>
-            <span>•</span>
+            <span className="hidden sm:inline text-border">•</span>
             <span>
-              Available Loan Limit: <strong className="text-emerald-300 font-semibold tabular-nums">{showBalance ? formatNaira(balances.availableLoanLimit) : "•••••"}</strong>
+              Available Loan Limit:{" "}
+              <strong className="text-foreground font-semibold tabular-nums">
+                {showBalance ? formatNaira(balances.availableLoanLimit) : "•••••"}
+              </strong>
             </span>
           </div>
         </div>
 
         {/* Action Buttons */}
-        <div className="flex flex-wrap items-center gap-3 pt-2">
+        <div className="flex flex-wrap items-center gap-2.5 pt-1">
           <Button
             onClick={onDeposit}
             size="md"
-            className="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold shadow-glow border-0"
+            variant="accent"
           >
-            <Plus className="w-4 h-4 mr-1.5" />
+            <Plus className="w-4 h-4" strokeWidth={2} />
             Deposit Funds
           </Button>
 
@@ -109,19 +111,17 @@ export function HeroBalanceCard({
             onClick={onRequestLoan}
             size="md"
             variant="outline"
-            className="bg-white/10 hover:bg-white/20 text-white border-white/20 backdrop-blur-md"
           >
-            <ArrowUpRight className="w-4 h-4 mr-1.5" />
+            <ArrowUpRight className="w-4 h-4" strokeWidth={1.7} />
             Request Loan
           </Button>
 
           <Button
             onClick={onWithdraw}
             size="md"
-            variant="ghost"
-            className="text-slate-200 hover:text-white hover:bg-white/10"
+            variant="secondary"
           >
-            <ArrowDownLeft className="w-4 h-4 mr-1.5" />
+            <ArrowDownLeft className="w-4 h-4" strokeWidth={1.7} />
             Withdraw
           </Button>
         </div>

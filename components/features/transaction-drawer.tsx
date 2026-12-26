@@ -50,33 +50,33 @@ export function TransactionDrawer({ transaction, isOpen, onClose }: TransactionD
     <Drawer isOpen={isOpen} onClose={onClose} title="Transaction Receipt">
       <div className="space-y-6">
         {/* Receipt Header / Amount */}
-        <div className="text-center p-6 rounded-2xl bg-muted/40 border border-border/60 card-highlight space-y-2">
+        <div className="text-center p-5 rounded-[14px] bg-background border border-border space-y-2">
           <div className="flex justify-center mb-1">
-            <div className="p-3 rounded-full bg-card border border-border shadow-sm">
-              <Building2 className="w-6 h-6 text-accent" />
+            <div className="w-11 h-11 rounded-full bg-accent flex items-center justify-center text-accent-foreground">
+              <Building2 className="w-5 h-5" strokeWidth={1.7} />
             </div>
           </div>
-          <div className="text-3xl font-extrabold tracking-tight text-foreground tabular-nums">
+          <div className="text-3xl font-bold tracking-tight text-foreground tabular-nums">
             {formatNaira(transaction.amount)}
           </div>
-          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+          <p className="text-xs font-medium text-muted-foreground">
             {transaction.title}
           </p>
-          <div className="pt-2 flex justify-center">{statusBadges[transaction.status]}</div>
+          <div className="pt-1 flex justify-center">{statusBadges[transaction.status]}</div>
         </div>
 
         {/* Transaction Meta Details */}
-        <div className="rounded-xl border border-border/80 bg-card p-4 space-y-3.5 text-xs card-highlight">
-          <div className="flex items-center justify-between py-1 border-b border-border/40">
+        <div className="rounded-[14px] border border-border bg-card p-4 space-y-3 text-xs">
+          <div className="flex items-center justify-between py-1 border-b border-border/50">
             <span className="text-muted-foreground">Transaction Reference</span>
             <div className="flex items-center gap-1.5 font-mono font-semibold text-foreground">
               <span>{transaction.reference}</span>
               <button
                 onClick={handleCopyRef}
-                className="p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
+                className="p-1 rounded-full hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
                 title="Copy reference"
               >
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+                {copied ? <Check className="w-3.5 h-3.5 text-accent-700 dark:text-accent" /> : <Copy className="w-3.5 h-3.5" />}
               </button>
             </div>
           </div>

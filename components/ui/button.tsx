@@ -11,30 +11,30 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = "primary", size = "md", isLoading = false, disabled, children, ...props }, ref) => {
     const baseStyles =
-      "inline-flex items-center justify-center font-medium transition-all duration-150 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]";
+      "inline-flex items-center justify-center font-semibold transition-all duration-150 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]";
 
     const sizeStyles = {
-      sm: "h-9 min-h-[36px] px-3 text-xs rounded-lg gap-1.5",
-      md: "h-11 min-h-[44px] px-4 py-2 text-sm rounded-xl gap-2", // 44px minimum touch target for WCAG AA
-      lg: "h-13 min-h-[48px] px-6 py-3 text-base rounded-xl gap-2.5",
-      icon: "h-11 w-11 min-h-[44px] min-w-[44px] rounded-xl",
+      sm: "h-9 min-h-[36px] px-4 text-xs rounded-full gap-1.5",
+      md: "h-11 min-h-[44px] px-5 py-2 text-sm rounded-full gap-2", // 44px minimum touch target for WCAG AA
+      lg: "h-12 min-h-[48px] px-6 py-3 text-sm rounded-full gap-2",
+      icon: "h-11 w-11 min-h-[44px] min-w-[44px] rounded-full",
     };
 
     const variantStyles = {
       primary:
-        "bg-primary-900 text-white hover:bg-primary-800 dark:bg-accent-600 dark:text-white dark:hover:bg-accent-500 shadow-sm",
+        "bg-primary text-primary-foreground hover:opacity-90",
       secondary:
-        "bg-muted text-foreground hover:bg-muted/80 border border-border/60",
+        "bg-muted text-foreground hover:bg-border/70 border border-border",
       outline:
-        "border border-border bg-transparent hover:bg-muted text-foreground",
+        "border border-border bg-card hover:bg-muted text-foreground",
       ghost:
         "bg-transparent hover:bg-muted text-foreground",
       danger:
-        "bg-danger text-white hover:bg-rose-600 shadow-sm",
+        "bg-danger text-white hover:bg-rose-700",
       success:
-        "bg-accent-600 text-white hover:bg-accent-500 shadow-sm",
+        "bg-accent text-accent-foreground hover:bg-accent-hover",
       accent:
-        "bg-accent-600 text-white hover:bg-accent-500 shadow-sm shadow-emerald-500/20",
+        "bg-accent text-accent-foreground hover:bg-accent-hover",
     };
 
     return (
