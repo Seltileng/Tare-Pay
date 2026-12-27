@@ -67,13 +67,13 @@ export function AnnouncementsCarousel() {
   const current = ANNOUNCEMENTS[currentIndex];
 
   return (
-    <Card className="relative overflow-hidden bg-gradient-to-r from-slate-900 via-primary-900 to-emerald-950 text-white p-6 border-0 card-highlight">
-      <div className="flex items-center justify-between mb-3">
+    <Card className="p-5 flex flex-col justify-between gap-4">
+      <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="p-1.5 rounded-lg bg-emerald-500/20 text-emerald-400">
-            <Megaphone className="w-4 h-4" />
+          <span className="w-7 h-7 rounded-full bg-accent flex items-center justify-center text-accent-foreground">
+            <Megaphone className="w-3.5 h-3.5" strokeWidth={1.7} />
           </span>
-          <span className="text-xs font-bold uppercase tracking-wider text-emerald-300">
+          <span className="px-2.5 py-0.5 rounded-full bg-muted border border-border text-[11px] font-semibold text-foreground">
             {current.badge}
           </span>
         </div>
@@ -82,39 +82,39 @@ export function AnnouncementsCarousel() {
           <button
             onClick={prev}
             aria-label="Previous announcement"
-            className="p-1 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
+            className="w-8 h-8 rounded-full border border-border bg-card flex items-center justify-center text-foreground hover:bg-muted transition-colors"
           >
-            <ChevronLeft className="w-4 h-4" />
+            <ChevronLeft className="w-4 h-4" strokeWidth={1.6} />
           </button>
-          <div className="text-[11px] text-slate-400 px-1 font-mono">
-            {currentIndex + 1} / {ANNOUNCEMENTS.length}
-          </div>
+          <span className="text-[11px] text-muted-foreground px-1.5 font-mono tabular-nums">
+            {currentIndex + 1}/{ANNOUNCEMENTS.length}
+          </span>
           <button
             onClick={next}
             aria-label="Next announcement"
-            className="p-1 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
+            className="w-8 h-8 rounded-full border border-border bg-card flex items-center justify-center text-foreground hover:bg-muted transition-colors"
           >
-            <ChevronRight className="w-4 h-4" />
+            <ChevronRight className="w-4 h-4" strokeWidth={1.6} />
           </button>
         </div>
       </div>
 
-      <div className="space-y-2">
-        <h4 className="text-base font-bold tracking-tight text-white line-clamp-1">
+      <div className="space-y-1.5">
+        <h4 className="text-[15px] font-semibold tracking-tight text-foreground leading-snug">
           {current.title}
         </h4>
-        <p className="text-xs text-slate-300 line-clamp-2 max-w-2xl leading-relaxed">
+        <p className="text-xs text-muted-foreground line-clamp-2 max-w-2xl leading-relaxed">
           {current.description}
         </p>
       </div>
 
-      <div className="mt-4 flex items-center justify-between pt-2 border-t border-white/10">
+      <div className="flex items-center justify-between pt-3 border-t border-border/70">
         <Link
           href={current.linkHref}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-300 hover:text-emerald-200 transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-full bg-primary text-primary-foreground dark:bg-accent dark:text-accent-foreground px-3.5 py-1.5 text-xs font-semibold hover:opacity-90 transition-opacity"
         >
           {current.linkText}
-          <ArrowUpRight className="w-3.5 h-3.5" />
+          <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.7} />
         </Link>
 
         {/* Carousel indicators */}
@@ -125,7 +125,7 @@ export function AnnouncementsCarousel() {
               onClick={() => setCurrentIndex(i)}
               aria-label={`Jump to announcement ${i + 1}`}
               className={`h-1.5 rounded-full transition-all ${
-                currentIndex === i ? "w-6 bg-emerald-400" : "w-1.5 bg-white/30"
+                currentIndex === i ? "w-6 bg-accent ring-1 ring-foreground/15" : "w-1.5 bg-border"
               }`}
             />
           ))}

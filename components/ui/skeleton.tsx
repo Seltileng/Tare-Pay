@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 export function Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("animate-pulse rounded-xl bg-muted/70 dark:bg-slate-800/60", className)}
+      className={cn("animate-pulse rounded-[14px] bg-chart-bar", className)}
       {...props}
     />
   );
@@ -12,13 +12,13 @@ export function Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivEl
 
 export function StatCardSkeleton() {
   return (
-    <div className="rounded-xl border border-border/80 bg-card p-5 space-y-3">
-      <div className="flex items-center justify-between">
-        <Skeleton className="h-4 w-28" />
+    <div className="rounded-[14px] border border-border bg-card p-5 space-y-3">
+      <div className="flex items-center gap-2.5">
         <Skeleton className="h-8 w-8 rounded-full" />
+        <Skeleton className="h-3.5 w-24 rounded-full" />
       </div>
-      <Skeleton className="h-7 w-36" />
-      <Skeleton className="h-3 w-20" />
+      <Skeleton className="h-7 w-32 rounded-full" />
+      <Skeleton className="h-3 w-20 rounded-full" />
     </div>
   );
 }

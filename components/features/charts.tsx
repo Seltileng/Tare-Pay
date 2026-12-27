@@ -67,6 +67,17 @@ const DELINQUENCY_DATA = [
   { range: "90+ Days Critical", count: 3, amount: 1250000, color: "#F43F5E" },
 ];
 
+function DarkPillTooltip({ active, payload, label }: any) {
+  if (!active || !payload || !payload.length) return null;
+  const value = payload[0]?.value as number;
+  return (
+    <div className="relative rounded-full bg-[#111315] text-white px-3.5 py-1.5 text-xs font-semibold tabular-nums shadow-modal">
+      <span>{formatNaira(value)}</span>
+      {label && <span className="ml-1.5 font-normal text-white/60">{label}</span>}
+    </div>
+  );
+}
+
 export function SavingsGrowthChart() {
   const [range, setRange] = React.useState<"3M" | "6M" | "1Y">("6M");
   const [mounted, setMounted] = React.useState(false);
@@ -78,35 +89,40 @@ export function SavingsGrowthChart() {
   const data =
     range === "3M" ? SAVINGS_DATA_3M : range === "6M" ? SAVINGS_DATA_6M : SAVINGS_DATA_1Y;
 
+  const latestSavings = data[data.length - 1]?.savings ?? 0;
+
   if (!mounted) {
     return (
-      <Card className="p-6">
-        <Skeleton className="h-6 w-48 mb-4" />
-        <Skeleton className="h-64 w-full" />
+      <Card className="p-5">
+        <Skeleton className="h-5 w-48 mb-3 rounded-full" />
+        <Skeleton className="h-56 w-full" />
       </Card>
     );
   }
 
   return (
-    <Card className="p-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-        <div>
-          <CardTitle className="text-base font-semibold">Wealth & Savings Accumulation</CardTitle>
-          <p className="text-xs text-muted-foreground mt-0.5">
+    <Card className="p-5">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-5">
+        <div className="space-y-1">
+          <CardTitle className="text-[15px] font-semibold">Wealth & Savings Accumulation</CardTitle>
+          <p className="text-xs text-muted-foreground">
             Combined trajectory of regular savings & cooperative equity
+          </p>
+          <p className="text-2xl font-bold tracking-tight tabular-nums text-foreground pt-1">
+            {formatNaira(latestSavings)}
           </p>
         </div>
 
-        {/* Range Tabs */}
-        <div className="inline-flex rounded-xl bg-muted p-1 text-xs self-start sm:self-auto">
+        {/* Range Pill Tabs */}
+        <div className="inline-flex rounded-full bg-muted p-1 border border-border text-xs self-start">
           {(["3M", "6M", "1Y"] as const).map((tab) => (
             <button
               key={tab}
               onClick={() => setRange(tab)}
-              className={`px-3 py-1 rounded-lg font-medium transition-all ${
+              className={`px-3.5 py-1 rounded-full font-semibold transition-colors ${
                 range === tab
-                  ? "bg-card text-foreground shadow-sm"
-                  : "text-muted-foreground hover:text-foreground"
+                  ? "bg-card text-foreground border border-border"
+                  : "text-muted-foreground hover:text-foreground border border-transparent"
               }`}
             >
               {tab}
@@ -115,47 +131,40 @@ export function SavingsGrowthChart() {
         </div>
       </div>
 
-      <div className="h-64 w-full">
+      <div className="h-56 w-full">
         <ResponsiveContainer width="100%" height="100%">
-          <AreaChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
+          <AreaChart data={data} margin={{ top: 10, right: 8, left: 0, bottom: 0 }}>
             <defs>
               <linearGradient id="savingsGradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#059669" stopOpacity={0.4} />
-                <stop offset="95%" stopColor="#059669" stopOpacity={0.0} />
+                <stop offset="5%" stopColor="#B5FF3D" stopOpacity={0.35} />
+                <stop offset="95%" stopColor="#B5FF3D" stopOpacity={0.02} />
               </linearGradient>
             </defs>
-            <CartesianGrid strokeDasharray="3 3" vertical={false} opacity={0.15} />
+            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
             <XAxis
               dataKey="month"
-              stroke="#888888"
+              stroke="hsl(var(--muted-foreground))"
               fontSize={12}
               tickLine={false}
               axisLine={false}
             />
             <YAxis
-              stroke="#888888"
+              stroke="hsl(var(--muted-foreground))"
               fontSize={11}
               tickLine={false}
               axisLine={false}
               tickFormatter={(v) => `₦${(v / 1000000).toFixed(1)}M`}
+              width={54}
             />
-            <Tooltip
-              formatter={(value: number) => [formatNaira(value), "Savings"]}
-              contentStyle={{
-                backgroundColor: "hsl(var(--card))",
-                borderColor: "hsl(var(--border))",
-                borderRadius: "0.75rem",
-                boxShadow: "0 10px 25px -5px rgba(0,0,0,0.1)",
-                fontSize: "12px",
-              }}
-            />
+            <Tooltip content={<DarkPillTooltip />} cursor={{ stroke: "#111315", strokeOpacity: 0.15 }} />
             <Area
               type="monotone"
               dataKey="savings"
-              stroke="#059669"
-              strokeWidth={2.5}
+              stroke="#111315"
+              strokeWidth={2.2}
               fillOpacity={1}
               fill="url(#savingsGradient)"
+              activeDot={{ r: 5, fill: "#B5FF3D", stroke: "#111315", strokeWidth: 2 }}
             />
           </AreaChart>
         </ResponsiveContainer>
@@ -166,54 +175,125 @@ export function SavingsGrowthChart() {
 
 export function CashflowBarChart() {
   const [mounted, setMounted] = React.useState(false);
+  const [activeMetric, setActiveMetric] = React.useState<"contributions" | "withdrawals">("contributions");
+  const [selectedMonth, setSelectedMonth] = React.useState<string>("Aug");
 
   React.useEffect(() => {
     setMounted(true);
   }, []);
 
+  const totalMetric = CONTRIBUTIONS_FLOW_DATA.reduce(
+    (sum, item) => sum + item[activeMetric],
+    0
+  );
+
   if (!mounted) {
     return (
-      <Card className="p-6">
-        <Skeleton className="h-6 w-48 mb-4" />
-        <Skeleton className="h-64 w-full" />
+      <Card className="p-5">
+        <Skeleton className="h-5 w-48 mb-3 rounded-full" />
+        <Skeleton className="h-56 w-full" />
       </Card>
     );
   }
 
   return (
-    <Card className="p-6">
-      <div className="mb-4">
-        <CardTitle className="text-base font-semibold">Contributions vs. Withdrawals</CardTitle>
-        <p className="text-xs text-muted-foreground mt-0.5">Monthly cash liquidity comparison</p>
+    <Card className="p-5">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
+        <div className="space-y-1">
+          <CardTitle className="text-[15px] font-semibold">Contributions vs. Withdrawals</CardTitle>
+          <p className="text-xs text-muted-foreground">Monthly cash liquidity comparison</p>
+          <p className="text-2xl font-bold tracking-tight tabular-nums text-foreground pt-1">
+            {formatNaira(totalMetric)}
+          </p>
+        </div>
+
+        {/* Pill Metric Tabs */}
+        <div className="inline-flex rounded-full bg-muted p-1 border border-border text-xs self-start">
+          {(
+            [
+              { key: "contributions", label: "Contributions" },
+              { key: "withdrawals", label: "Withdrawals" },
+            ] as const
+          ).map((tab) => (
+            <button
+              key={tab.key}
+              onClick={() => setActiveMetric(tab.key)}
+              className={`px-3.5 py-1 rounded-full font-semibold transition-colors ${
+                activeMetric === tab.key
+                  ? "bg-card text-foreground border border-border"
+                  : "text-muted-foreground hover:text-foreground border border-transparent"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
       </div>
 
-      <div className="h-64 w-full">
+      {/* Selected month summary pill (always visible for keyboard & touch clarity) */}
+      <div className="flex items-center justify-between text-[11px] text-muted-foreground mb-2">
+        <span>Click or hover a bar to inspect monthly amount</span>
+        {(() => {
+          const activeItem = CONTRIBUTIONS_FLOW_DATA.find((d) => d.month === selectedMonth);
+          if (!activeItem) return null;
+          return (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#111315] text-white px-2.5 py-1 font-semibold tabular-nums">
+              <span className="w-2 h-2 rounded-full bg-[#B5FF3D]" />
+              {activeItem.month}: {formatNaira(activeItem[activeMetric])}
+            </span>
+          );
+        })()}
+      </div>
+
+      <div className="h-56 w-full">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={CONTRIBUTIONS_FLOW_DATA} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" vertical={false} opacity={0.15} />
-            <XAxis dataKey="month" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
+          <BarChart
+            data={CONTRIBUTIONS_FLOW_DATA}
+            margin={{ top: 18, right: 8, left: 0, bottom: 0 }}
+            barCategoryGap="22%"
+          >
+            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
+            <XAxis
+              dataKey="month"
+              stroke="hsl(var(--muted-foreground))"
+              fontSize={12}
+              tickLine={false}
+              axisLine={false}
+            />
             <YAxis
-              stroke="#888888"
+              stroke="hsl(var(--muted-foreground))"
               fontSize={11}
               tickLine={false}
               axisLine={false}
               tickFormatter={(v) => `₦${(v / 1000).toFixed(0)}k`}
+              width={48}
             />
             <Tooltip
-              formatter={(value: number) => [formatNaira(value)]}
-              contentStyle={{
-                backgroundColor: "hsl(var(--card))",
-                borderColor: "hsl(var(--border))",
-                borderRadius: "0.75rem",
-                fontSize: "12px",
+              content={<DarkPillTooltip />}
+              cursor={{ fill: "transparent" }}
+            />
+            <Bar
+              dataKey={activeMetric}
+              radius={[10, 10, 6, 6]}
+              maxBarSize={48}
+              onClick={(entry) => {
+                if (entry?.month) setSelectedMonth(String(entry.month));
               }}
-            />
-            <Legend
-              wrapperStyle={{ fontSize: "12px", paddingTop: "8px" }}
-              formatter={(value) => <span className="text-muted-foreground capitalize">{value}</span>}
-            />
-            <Bar dataKey="contributions" fill="#059669" radius={[4, 4, 0, 0]} name="Contributions" />
-            <Bar dataKey="withdrawals" fill="#F43F5E" radius={[4, 4, 0, 0]} name="Withdrawals" />
+              onMouseEnter={(entry) => {
+                if (entry?.month) setSelectedMonth(String(entry.month));
+              }}
+              className="cursor-pointer"
+            >
+              {CONTRIBUTIONS_FLOW_DATA.map((entry) => {
+                const isSelected = entry.month === selectedMonth;
+                return (
+                  <Cell
+                    key={`bar-${entry.month}`}
+                    fill={isSelected ? "#B5FF3D" : "hsl(var(--chart-bar))"}
+                  />
+                );
+              })}
+            </Bar>
           </BarChart>
         </ResponsiveContainer>
       </div>

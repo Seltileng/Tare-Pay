@@ -4,55 +4,62 @@
 
 @layer base {
   :root {
-    --background: 210 40% 98%; /* #F8FAFC */
-    --foreground: 222 47% 11%; /* #0F172A */
+    --page-bg: 220 14% 95%; /* #F1F2F4 light grey page */
+    --background: 210 20% 98%; /* #F8F9FA off-white container */
+    --foreground: 210 11% 7%; /* #111315 near-black text */
 
-    --card: 0 0% 100%; /* #FFFFFF */
-    --card-foreground: 222 47% 11%;
+    --card: 0 0% 100%; /* #FFFFFF white cards */
+    --card-foreground: 210 11% 7%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover-foreground: 210 11% 7%;
 
-    --primary: 222 47% 11%; /* Deep Navy #0F172A */
-    --primary-foreground: 210 40% 98%;
+    --primary: 210 11% 7%; /* Near-black #111315 */
+    --primary-foreground: 0 0% 100%;
 
-    --accent: 161 94% 30%; /* Emerald #059669 */
-    --accent-foreground: 0 0% 100%;
+    --accent: 83 100% 62%; /* Lime green #B5FF3D */
+    --accent-foreground: 210 11% 7%; /* Near-black text on lime */
 
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
+    --muted: 220 14% 95%; /* #F1F2F4 */
+    --muted-foreground: 220 9% 46%; /* #6B7280 grey secondary text */
 
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 161 94% 30%;
+    --border: 220 13% 91%; /* #E5E7EB thin subtle border */
+    --input: 220 13% 89%;
+    --ring: 210 11% 7%;
 
-    --radius-xl: 0.75rem;
-    --radius-2xl: 1rem;
-    --radius-3xl: 1.5rem;
+    --chart-bar: 220 14% 93%; /* #ECEEF1 pale grey bar */
+
+    --radius-card: 14px;
+    --radius-xl: 0.875rem; /* 14px */
+    --radius-2xl: 0.875rem; /* 14px */
+    --radius-3xl: 1.25rem;
   }
 
   .dark {
-    --background: 222 47% 7%; /* Navy tint #0B1220 */
-    --foreground: 210 40% 98%;
+    --page-bg: 220 13% 7%; /* #101214 */
+    --background: 220 12% 10%; /* #17191C */
+    --foreground: 210 20% 97%; /* #F5F7FA */
 
-    --card: 222 45% 12%; /* Navy tint #111B2E */
-    --card-foreground: 210 40% 98%;
+    --card: 220 11% 13%; /* #1E2125 */
+    --card-foreground: 210 20% 97%;
 
-    --popover: 222 45% 12%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 220 11% 13%;
+    --popover-foreground: 210 20% 97%;
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222 47% 11%;
+    --primary: 210 20% 97%;
+    --primary-foreground: 210 11% 7%;
 
-    --accent: 160 84% 39%; /* Bright emerald for dark mode */
-    --accent-foreground: 222 47% 7%;
+    --accent: 83 100% 62%; /* #B5FF3D */
+    --accent-foreground: 210 11% 7%;
 
-    --muted: 223 38% 18%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 220 10% 18%;
+    --muted-foreground: 220 9% 64%;
 
-    --border: 222 36% 22%;
-    --input: 222 36% 22%;
-    --ring: 160 84% 39%;
+    --border: 220 10% 21%;
+    --input: 220 10% 24%;
+    --ring: 83 100% 62%;
+
+    --chart-bar: 220 10% 22%;
   }
 
   * {
@@ -60,7 +67,7 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased selection:bg-accent/20 selection:text-accent;
+    @apply bg-page text-foreground antialiased selection:bg-accent selection:text-accent-foreground;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
@@ -74,25 +81,25 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle 1px inner highlight border */
+/* Flat minimal surface with thin border & whisper shadow */
 .card-highlight {
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 1px 2px rgba(17, 19, 21, 0.03);
 }
 
-.light .card-highlight {
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);
+.dark .card-highlight {
+  box-shadow: none;
 }
 
-/* Glassmorphism */
+/* Glassmorphism / Clean Sticky Header */
 .glass-header {
-  @apply backdrop-blur-md bg-white/75 dark:bg-[#0B1220]/80 border-b border-border/80 sticky top-0 z-30 transition-colors;
+  @apply backdrop-blur-md bg-background/90 border-b border-border sticky top-0 z-30 transition-colors;
 }
 
 .glass-floating {
-  @apply backdrop-blur-md bg-white/85 dark:bg-[#111B2E]/85 border border-white/20 dark:border-white/10 shadow-card;
+  @apply backdrop-blur-md bg-card/95 border border-border shadow-card;
 }
 
-/* Mesh Gradient for Hero Cards */
+/* Kept for compatibility with non-dashboard screens */
 .mesh-gradient-navy {
   background-color: #0F172A;
   background-image: 
@@ -109,7 +116,7 @@
 
 /* Skip link for accessibility */
 .skip-to-content {
-  @apply sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-accent focus:text-white focus:rounded-xl focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-ring;
+  @apply sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-accent focus:text-accent-foreground focus:font-semibold focus:rounded-full focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-ring;
 }
 
 /* Reduced motion preference */

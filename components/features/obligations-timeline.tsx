@@ -53,9 +53,11 @@ const MOCK_OBLIGATIONS: Obligation[] = [
 export function ObligationsTimeline() {
   return (
     <Card className="h-full">
-      <CardHeader className="pb-3 flex flex-row items-center justify-between">
-        <CardTitle className="text-base font-semibold flex items-center gap-2">
-          <Calendar className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+      <CardHeader className="pb-3 flex flex-row items-center justify-between space-y-0">
+        <CardTitle className="text-[15px] font-semibold flex items-center gap-2">
+          <div className="w-7 h-7 rounded-full bg-muted flex items-center justify-center">
+            <Calendar className="w-3.5 h-3.5 text-foreground" strokeWidth={1.7} />
+          </div>
           Upcoming Obligations
         </CardTitle>
         <Badge variant="neutral" size="sm">
@@ -64,34 +66,34 @@ export function ObligationsTimeline() {
       </CardHeader>
 
       <CardContent>
-        <div className="relative pl-6 space-y-6 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-border/80">
+        <div className="relative pl-5 space-y-3 before:absolute before:left-[6px] before:top-3 before:bottom-3 before:w-px before:bg-border">
           {MOCK_OBLIGATIONS.map((ob) => {
             const isUrgent = ob.status === "urgent";
             return (
-              <div key={ob.id} className="relative group">
+              <div key={ob.id} className="relative">
                 {/* Node dot */}
                 <div
-                  className={`absolute -left-[27px] top-1 w-3.5 h-3.5 rounded-full border-2 border-card ${
-                    isUrgent ? "bg-amber-500 animate-pulse" : "bg-emerald-600"
+                  className={`absolute -left-[20px] top-4 w-3 h-3 rounded-full border-2 border-card ${
+                    isUrgent ? "bg-accent ring-1 ring-foreground/20" : "bg-primary dark:bg-muted-foreground"
                   }`}
                 />
 
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl border border-border/60 bg-muted/30 hover:bg-muted/60 transition-colors">
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3.5 rounded-[12px] border border-border bg-background/70 hover:bg-muted/70 transition-colors">
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="text-sm font-semibold text-foreground">{ob.title}</span>
                       {isUrgent && (
                         <Badge variant="warning" size="sm" className="gap-1">
-                          <AlertCircle className="w-3 h-3" />
+                          <AlertCircle className="w-3 h-3" strokeWidth={1.7} />
                           Due Soon
                         </Badge>
                       )}
                     </div>
-                    <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-muted-foreground">
                       <span>Due: {formatDate(ob.dueDate)}</span>
                       {ob.amount && (
                         <>
-                          <span>•</span>
+                          <span className="text-border">•</span>
                           <span className="font-semibold text-foreground tabular-nums">
                             {formatNaira(ob.amount)}
                           </span>
@@ -102,10 +104,14 @@ export function ObligationsTimeline() {
 
                   <Link
                     href={ob.actionHref}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-accent-700 dark:text-accent-400 hover:underline self-end sm:self-auto"
+                    className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors self-start sm:self-center shrink-0 ${
+                      isUrgent
+                        ? "bg-accent text-accent-foreground hover:bg-accent-hover"
+                        : "bg-card border border-border text-foreground hover:bg-muted"
+                    }`}
                   >
                     {ob.actionText}
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.7} />
                   </Link>
                 </div>
               </div>

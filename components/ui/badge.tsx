@@ -8,12 +8,12 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 
 export function Badge({ className, variant = "neutral", size = "md", children, ...props }: BadgeProps) {
   const variantStyles = {
-    neutral: "bg-muted text-foreground/80 border-border/80",
-    success: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20",
-    emerald: "bg-emerald-600 text-white border-transparent",
-    warning: "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20",
-    danger: "bg-rose-500/10 text-rose-700 dark:text-rose-400 border-rose-500/20",
-    info: "bg-sky-500/10 text-sky-700 dark:text-sky-400 border-sky-500/20",
+    neutral: "bg-muted text-muted-foreground border-border",
+    success: "bg-accent-soft text-accent-700 dark:bg-accent/15 dark:text-accent border-accent-200/70 dark:border-accent/25",
+    emerald: "bg-accent text-accent-foreground border-transparent",
+    warning: "bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300 border-amber-200/80 dark:border-amber-500/25",
+    danger: "bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300 border-rose-200/80 dark:border-rose-500/25",
+    info: "bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300 border-sky-200/80 dark:border-sky-500/25",
   };
 
   const sizeStyles = {

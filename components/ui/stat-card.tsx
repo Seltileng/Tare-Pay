@@ -53,38 +53,47 @@ export function StatCard({
   }, [amount]);
 
   return (
-    <Card className={cn("p-5 relative overflow-hidden transition-all hover:border-accent/40", className)}>
-      <div className="flex items-center justify-between text-muted-foreground mb-3">
-        <span className="text-xs font-semibold uppercase tracking-wider">{label}</span>
-        {icon && <div className="p-2 rounded-xl bg-muted/60 text-foreground">{icon}</div>}
+    <Card className={cn("p-4 sm:p-5 flex flex-col justify-between gap-4 hover:border-foreground/20", className)}>
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2.5 min-w-0">
+          {icon && (
+            <div className="w-8 h-8 rounded-full bg-muted text-foreground flex items-center justify-center shrink-0">
+              {icon}
+            </div>
+          )}
+          <span className="text-xs font-medium text-muted-foreground truncate">{label}</span>
+        </div>
       </div>
 
       <div className="space-y-1">
-        <div className="text-2xl font-bold tracking-tight text-foreground tabular-nums">
-          {currency ? formatNaira(displayValue) : displayValue.toLocaleString("en-NG")}
-        </div>
+        <div className="flex flex-wrap items-baseline gap-2">
+          <div className="text-xl sm:text-[22px] font-bold tracking-tight text-foreground tabular-nums leading-none">
+            {currency ? formatNaira(displayValue) : displayValue.toLocaleString("en-NG")}
+          </div>
 
-        {subtitle && <p className="text-xs text-muted-foreground">{subtitle}</p>}
-
-        {typeof change !== "undefined" && (
-          <div className="flex items-center gap-1.5 pt-1 text-xs font-medium">
+          {typeof change !== "undefined" && (
             <span
               className={cn(
-                "inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[11px] font-semibold",
+                "inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[11px] font-semibold leading-none",
                 change >= 0
-                  ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-                  : "bg-rose-500/10 text-rose-600 dark:text-rose-400"
+                  ? "bg-accent-soft text-accent-700 dark:bg-accent/15 dark:text-accent"
+                  : "bg-rose-50 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400"
               )}
             >
               {change >= 0 ? (
-                <ArrowUpRight className="w-3 h-3 stroke-[2.2]" />
+                <ArrowUpRight className="w-3 h-3 stroke-[2]" />
               ) : (
-                <ArrowDownRight className="w-3 h-3 stroke-[2.2]" />
+                <ArrowDownRight className="w-3 h-3 stroke-[2]" />
               )}
               {Math.abs(change)}%
             </span>
-            <span className="text-muted-foreground">{trendLabel}</span>
-          </div>
+          )}
+        </div>
+
+        {(subtitle || typeof change !== "undefined") && (
+          <p className="text-[11px] text-muted-foreground">
+            {subtitle || trendLabel}
+          </p>
         )}
       </div>
     </Card>
